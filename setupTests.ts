@@ -15,7 +15,7 @@ beforeAll(() => {
 	server.listen({
 		onUnhandledFrame({ defaults, frame }) {
 			if (frame.protocol === "http") {
-				const { data: { request: { method, url } } } = frame as HttpNetworkFrame;
+				const { request: { method, url } } = frame.data as HttpNetworkFrame["data"];
 				throw new Error(`Unhandled ${method} request to ${url}`);
 			}
 			defaults.warn();
